@@ -1,0 +1,309 @@
+@import 'tailwindcss';
+@import './fonts.css';
+
+/* The viewer's theme and the in-app switch both end up as .dark on <html> (see app/theme.ts). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- colour tokens. Brand colours come from config/brand.ts ---------- */
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --canvas: #f6f5f2;
+  --surface: #ffffff;
+  --sunken: #f1efeb;
+  --line: #e6e2dc;
+  --line-2: #cdc7be;
+  --ink: #191715;
+  --ink-2: #56514a;
+  --ink-3: #726c63;
+  --invert: #191715;
+  --on-invert: #ffffff;
+  --panel: #1f1c19;
+  --panel-2: #2c2824;
+  --on-panel: #f7f4f0;
+  --on-panel-2: #b9b1a6;
+
+  --work: #6a645b;
+  --work-soft: #ebe8e3;
+  --work-ink: #3f3a34;
+  --train: #2b5be3;
+  --train-soft: #e4ebfd;
+  --train-ink: #1e449f;
+  --meal: #23864a;
+  --meal-soft: #dff2e5;
+  --meal-ink: #17602f;
+  --rest: #6b4fc9;
+  --rest-soft: #ece7fb;
+  --rest-ink: #4b3597;
+  --own: #bd8108;
+  --own-soft: #faefd0;
+  --own-ink: #72500a;
+
+  --good: #1f7a43;
+  --good-soft: #dff2e5;
+  --warn: #8f5606;
+  --warn-soft: #fcefd2;
+  --bad: #b92b2b;
+  --bad-soft: #fce6e4;
+
+  /* The landing scene: dawn in the light theme, after dark in the dark one. */
+  --sky-1: var(--brand);
+  --sky-2: #f3663a;
+  --sky-3: #f98a5f;
+  --sky-4: #ffe6d6;
+  --sky-5: #d33f10;
+  --sky-6: #a92e09;
+  --sky-7: #7e2106;
+  --sky-ink: #191715;
+
+  --lift: 0 1px 2px rgb(25 23 21 / 0.04), 0 6px 20px -8px rgb(25 23 21 / 0.1);
+  --float: 0 2px 6px rgb(25 23 21 / 0.08), 0 24px 60px -16px rgb(25 23 21 / 0.28);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #131110;
+  --canvas: #131110;
+  --surface: #1c1917;
+  --sunken: #262220;
+  --line: #322d29;
+  --line-2: #4c453f;
+  --ink: #f6f3ef;
+  --ink-2: #bdb5ab;
+  --ink-3: #9a9187;
+  --invert: #f6f3ef;
+  --on-invert: #191715;
+  --panel: #211d1a;
+  --panel-2: #302a26;
+  --on-panel: #f7f4f0;
+  --on-panel-2: #b9b1a6;
+
+  --work: #a49b8f;
+  --work-soft: #302b27;
+  --work-ink: #d9d2c8;
+  --train: #5b80ee;
+  --train-soft: #1d2744;
+  --train-ink: #b6c8fd;
+  --meal: #3fa566;
+  --meal-soft: #17301f;
+  --meal-ink: #a5e0b9;
+  --rest: #8b70e6;
+  --rest-soft: #29213f;
+  --rest-ink: #cfc2fb;
+  --own: #c08d22;
+  --own-soft: #35290f;
+  --own-ink: #f0d08c;
+
+  --good: #6fd092;
+  --good-soft: #17301f;
+  --warn: #eebb62;
+  --warn-soft: #362810;
+  --bad: #ff9187;
+  --bad-soft: #3d1c19;
+
+  --sky-1: #2b140c;
+  --sky-2: #3b1c10;
+  --sky-3: #5c2914;
+  --sky-4: #ff8d60;
+  --sky-5: #1e0e08;
+  --sky-6: #472012;
+  --sky-7: #120804;
+  --sky-ink: #fdf3ec;
+
+  --lift: 0 1px 2px rgb(0 0 0 / 0.3);
+  --float: 0 2px 8px rgb(0 0 0 / 0.4), 0 28px 60px -16px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: var(--bg);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-invert: var(--invert);
+  --color-on-invert: var(--on-invert);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-on-panel: var(--on-panel);
+  --color-on-panel-2: var(--on-panel-2);
+  --color-brand: var(--brand);
+  --color-brand-text: var(--brand-text);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-work: var(--work);
+  --color-work-soft: var(--work-soft);
+  --color-work-ink: var(--work-ink);
+  --color-train: var(--train);
+  --color-train-soft: var(--train-soft);
+  --color-train-ink: var(--train-ink);
+  --color-meal: var(--meal);
+  --color-meal-soft: var(--meal-soft);
+  --color-meal-ink: var(--meal-ink);
+  --color-rest: var(--rest);
+  --color-rest-soft: var(--rest-soft);
+  --color-rest-ink: var(--rest-ink);
+  --color-own: var(--own);
+  --color-own-soft: var(--own-soft);
+  --color-own-ink: var(--own-ink);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-sky: var(--sky-1);
+  --color-sky-ink: var(--sky-ink);
+
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Anek Latin', 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+  --text-xs: 13px;
+  --text-xs--line-height: 1.4;
+  --text-sm: 14px;
+  --text-sm--line-height: 1.45;
+  --text-base: 15.5px;
+  --text-base--line-height: 1.55;
+  --text-lg: 18px;
+  --text-lg--line-height: 1.5;
+
+  --shadow-lift: var(--lift);
+  --shadow-float: var(--float);
+  --animate-rise: rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-fade: fade 0.2s ease-out both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- base ---------- */
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 120px;
+  }
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15.5px/1.55 var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-stretch: 108%;
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  [role='button'],
+  label[for],
+  select,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--brand);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--brand-soft);
+    color: var(--ink);
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  /* A number field shows its own steppers where they matter. */
+  input[type='number'] {
+    appearance: textfield;
+  }
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 700;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+@utility no-bar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+/* Fixed commitments carry a quiet diagonal weave wherever a day is drawn. */
+@utility weave {
+  background-image: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, currentColor 9%, transparent) 6px 7px);
+}
+@utility skeleton {
+  background: linear-gradient(90deg, var(--sunken) 25%, var(--line) 37%, var(--sunken) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.3s ease infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

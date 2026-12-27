@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>%BRAND_NAME%</title>
+    <meta
+      name="claude:search"
+      content="%BRAND_NAME%, a clickable prototype of a health and fitness platform with fictional data. Switch between a client, a trainer, a nutritionist and an admin, send a connection request, assign workout and meal plans, and watch them land in one daily schedule that re-plans around meetings. Looks like a finished product, in white and near-black with an orange accent. Also known as a fitness marketplace, coaching app or wellness startup demo."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="%BRAND_DESCRIPTION%" />
+    <style>
+      /*BRAND_CSS*/
+      .boot {
+        min-height: 100vh;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 14px;
+        font: 600 16px/1.4 'Hanken Grotesk', system-ui, sans-serif;
+      }
+      .boot i {
+        width: 168px;
+        height: 8px;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #6b4fc9 0 14%, #23864a 14% 24%, #6a645b 24% 62%, #2b5be3 62% 78%, #23864a 78% 88%, #6b4fc9 88%);
+      }
+      html {
+        background: #fff;
+        color: #191715;
+      }
+      html.dark {
+        background: #131110;
+        color: #f6f3ef;
+      }
+    </style>
+    <script>
+      // Set the theme before the first paint. app/theme.ts takes over from here.
+      (function () {
+        var root = document.documentElement;
+        var saved = 'system';
+        try {
+          saved = (JSON.parse(localStorage.getItem('dayform:state')) || {}).theme || 'system';
+        } catch (e) {}
+        var host = root.getAttribute('data-theme');
+        var dark = saved === 'dark' || (saved !== 'light' && (host ? host === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches));
+        root.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot"><span>%BRAND_NAME% is setting up your day</span><i></i></div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
